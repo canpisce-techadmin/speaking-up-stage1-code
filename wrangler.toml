@@ -1,0 +1,32 @@
+name = "speaking-up"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Static files (login page and the app) are served from ./public.
+# Any path that is not a file there, such as /api/*, goes to the Worker.
+[assets]
+directory = "./public"
+
+# Database. For local runs nothing needs changing.
+# Before the first deploy: `npx wrangler d1 create speaking-up`, then paste the id below.
+[[d1_databases]]
+binding = "speaking_up"
+database_name = "speaking-up"
+database_id = "d227bcfa-5e73-4f1b-ae51-ccbcea19bf50"
+[[d1_databases]]
+binding = "DB"
+database_name = "speaking-up"
+database_id = "d227bcfa-5e73-4f1b-ae51-ccbcea19bf50"
+
+# File storage for evidence and report PDFs.
+# Before the first deploy: `npx wrangler r2 bucket create speaking-up-files`.
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "speaking-up-files"
+[[r2_buckets]]
+binding = "speaking_up_files"
+bucket_name = "speaking-up-files"
+
+[vars]
+# "test" shows the yellow test banner and tester links; set to "live" for production.
+APP_ENV = "test"

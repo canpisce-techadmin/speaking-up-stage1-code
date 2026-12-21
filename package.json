@@ -1,0 +1,13 @@
+{
+  "name": "speaking-up",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Speaking Up web app for BW Epic Kosan Maritime (Cloudflare Worker + D1 + R2)",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
